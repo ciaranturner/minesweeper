@@ -11,7 +11,8 @@
 
 using namespace std;
 
-const int DIMENSIONS = 12;
+const int DIMENSIONS = 10;
+const int BOMB_COUNT = 10;
 
 const int BOARD_X = 70;
 const int BOARD_Y = 150;
@@ -183,7 +184,7 @@ int main(int, char *[]) {
         return EXIT_FAILURE;
     }
     drawBackground(renderer);
-    Board board(DIMENSIONS, 10);
+    Board board(DIMENSIONS, BOMB_COUNT);
     SDL_Event windowEvent;
     bool firstClick = true;
     bool playing = true;
