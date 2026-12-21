@@ -157,10 +157,10 @@ Game::Game() {
         m_dimensions = 10;
         bombs = 10;
     } else if (inputchar == "M" || inputchar == "m") {
-        m_dimensions = 18;
+        m_dimensions = 16;
         bombs = 40;
     } else {
-        m_dimensions = 24;
+        m_dimensions = 22;
         bombs = 99;
     }
     m_board = new Board(m_dimensions, bombs);

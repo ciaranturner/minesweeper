@@ -33,7 +33,7 @@ Run things from the repo root.
 
 **GUI:** pick a level with the buttons at the top. Left click opens a cell, right click places or removes a flag. Mines left are shown top left and the timer top right. Click the smiley to start a new game. When the game ends the window stays open on the final board and shows whether you won or lost. Close the window to quit.
 
-**Terminal:** pick a difficulty (E is 10×10 with 10 mines, M is 18×18 with 40, H is 24×24 with 99), then enter moves as `row col` followed by `O` to open or `F` to flag. `U` is an unopened cell. Type `100 100` to quit.
+**Terminal:** pick a difficulty (E is 10×10 with 10 mines, M is 16×16 with 40, H is 22×22 with 99), then enter moves as `row col` followed by `O` to open or `F` to flag. `U` is an unopened cell. Type `100 100` to quit.
 
 
 ## Project structure
