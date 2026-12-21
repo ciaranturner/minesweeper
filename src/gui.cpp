@@ -103,7 +103,9 @@ void drawBackground(SDL_Renderer *renderer) {
     SDL_RenderDrawRect(renderer, &timerBox);
 }
 
-string cellText(const Cell &cell) {
+string cellText(const Cell &cell, bool reveal) {
+    if (reveal && cell.isBomb())
+        return "X";
     if (!cell.isOpened())
         return " ";
     if (cell.isBomb())
@@ -142,7 +144,7 @@ void displayBoard(const Board &board, SDL_Renderer *rend, TTF_Font *font) {
             } else {
                 f = {0, 0, 255, 0};
             }
-            text = cellText(cell);
+            text = cellText(cell, board.getGameState() == GameState::Lost);
             drawBoxWithBorder(rend, box, f, b);
             int textW, textH;
             TTF_SizeText(font, text.c_str(), &textW, &textH);
