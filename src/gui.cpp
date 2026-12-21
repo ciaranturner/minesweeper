@@ -123,9 +123,9 @@ void displayBoard(const Board &board, SDL_Renderer *rend, TTF_Font *font) {
 
     SDL_RenderClear(rend);
     drawBackground(rend);
-    string text = to_string(board.getFlagCount());
+    string text = to_string(board.getBombCount() - board.getFlagCount());
     int buffer = 0;
-    if (board.getFlagCount() > 9)
+    if (text.size() > 1)
         buffer = 8;
     renderText(rend, font, text, color, 155 - buffer, 88);
     color = {255, 255, 255, 255};
