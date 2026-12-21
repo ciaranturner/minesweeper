@@ -1,8 +1,8 @@
 # Minesweeper
 
-Minesweeper in C++, with two versions: an SDL2 GUI and a terminal version. They share the same game logic (`Board` and `Cell` in `src/`), so the GUI and terminal code only handle input and drawing.
+Minesweeper in C++, with two versions: an SDL2 GUI and a terminal version. 
 
-The GUI has three levels (Easy is 10×10 with 10 mines, Medium is 16×16 with 40, Hard is 22×22 with 99), a mines-left counter and a timer. The terminal version has easy, medium and hard.
+Both versions have three levels. The GUI also has a mines-left counter and a timer.
 
 <p>
   <img src="docs/images/gui.png" alt="GUI version mid-game" width="300">
@@ -31,10 +31,15 @@ Run things from the repo root.
 
 ## Playing
 
+| Level  | Board | Mines |
+| ------ | ----- | ----- |
+| Easy   | 10×10 | 10    |
+| Medium | 16×16 | 40    |
+| Hard   | 22×22 | 99    |
+
 **GUI:** pick a level with the buttons at the top. Left click opens a cell, right click places or removes a flag. Mines left are shown top left and the timer top right. Click the smiley to start a new game. When the game ends the window stays open on the final board and shows whether you won or lost. Close the window to quit.
 
-**Terminal:** pick a difficulty (E is 10×10 with 10 mines, M is 16×16 with 40, H is 22×22 with 99), then enter moves as `row col` followed by `O` to open or `F` to flag. `U` is an unopened cell. Type `100 100` to quit.
-
+**Terminal:** pick a level with `E`, `M` or `H`, then enter moves as `row col` followed by `O` to open or `F` to flag. `U` is an unopened cell. Type `100 100` to quit.
 
 ## Project structure
 
