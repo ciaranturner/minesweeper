@@ -11,13 +11,13 @@
 
 using namespace std;
 
-const int DIMENSIONS = 10;
-const int BOMB_COUNT = 10;
+int DIMENSIONS = 10;
+int BOMB_COUNT = 10;
 
 const int BOARD_X = 70;
 const int BOARD_Y = 150;
 const int BOARD_SIZE = 530;
-const int CELL_SIZE = BOARD_SIZE / DIMENSIONS;
+int CELL_SIZE = BOARD_SIZE / DIMENSIONS;
 
 void renderText(SDL_Renderer *renderer, TTF_Font *font, string &text, SDL_Color color, int x,
                 int y) {
@@ -130,6 +130,20 @@ void displayBoard(const Board &board, SDL_Renderer *rend, TTF_Font *font) {
     renderText(rend, font, text, color, 155 - buffer, 88);
     color = {255, 255, 255, 255};
 
+    string labels[3] = {"Easy", "Medium", "Hard"};
+    int sizes[3] = {10, 16, 22};
+    for (int i = 0; i < 3; i++) {
+        SDL_Rect button = {180 + i * 110, 10, 90, 30};
+        SDL_Color border = {255, 255, 255, 255};
+        if (DIMENSIONS == sizes[i])
+            border = {255, 0, 0, 255};
+        drawBoxWithBorder(rend, button, {0, 0, 0, 255}, border);
+        int textW, textH;
+        TTF_SizeText(font, labels[i].c_str(), &textW, &textH);
+        renderText(rend, font, labels[i], color, button.x + (button.w - textW) / 2,
+                   button.y + (button.h - textH) / 2);
+    }
+
     for (int i = 0; i < DIMENSIONS; i++) {
         for (int j = 0; j < DIMENSIONS; j++) {
             const Cell &cell = board.getCell(i, j);
@@ -201,7 +215,27 @@ int main(int, char *[]) {
             case SDL_MOUSEBUTTONDOWN: {
                 int x = windowEvent.button.x;
                 int y = windowEvent.button.y;
-                if (x >= 315 && x <= 355 && y >= 80 && y <= 120) {
+                bool newGame = false;
+                if (y >= 10 && y <= 40) {
+                    if (x >= 180 && x <= 270) {
+                        DIMENSIONS = 10;
+                        BOMB_COUNT = 10;
+                        newGame = true;
+                    } else if (x >= 290 && x <= 380) {
+                        DIMENSIONS = 16;
+                        BOMB_COUNT = 40;
+                        newGame = true;
+                    } else if (x >= 400 && x <= 490) {
+                        DIMENSIONS = 22;
+                        BOMB_COUNT = 99;
+                        newGame = true;
+                    }
+                }
+                if (x >= 315 && x <= 355 && y >= 80 && y <= 120)
+                    newGame = true;
+
+                if (newGame) {
+                    CELL_SIZE = BOARD_SIZE / DIMENSIONS;
                     board = Board(DIMENSIONS, BOMB_COUNT);
                     firstClick = true;
                     playing = true;
