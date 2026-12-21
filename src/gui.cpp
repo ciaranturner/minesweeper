@@ -88,7 +88,7 @@ void drawBackground(SDL_Renderer *renderer) {
     SDL_RenderDrawLine(renderer, 323, 105, 335, 115);
     SDL_RenderDrawLine(renderer, 335, 115, 347, 105);
 
-    SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+    SDL_SetRenderDrawColor(renderer, 200, 70, 70, 255);
     SDL_Rect flagBox;
     flagBox.x = 100;
     flagBox.y = 80;
@@ -117,7 +117,7 @@ string cellText(const Cell &cell, bool reveal) {
 }
 
 void displayBoard(const Board &board, SDL_Renderer *rend, TTF_Font *font) {
-    SDL_Color b = {255, 255, 255, 0};
+    SDL_Color b = {180, 180, 180, 0};
     SDL_Color f = {0, 0, 0, 0};
     SDL_Color color = {255, 255, 255, 0};
 
@@ -136,7 +136,7 @@ void displayBoard(const Board &board, SDL_Renderer *rend, TTF_Font *font) {
         SDL_Rect button = {180 + i * 110, 10, 90, 30};
         SDL_Color border = {255, 255, 255, 255};
         if (DIMENSIONS == sizes[i])
-            border = {255, 0, 0, 255};
+            border = {200, 70, 70, 255};
         drawBoxWithBorder(rend, button, {0, 0, 0, 255}, border);
         int textW, textH;
         TTF_SizeText(font, labels[i].c_str(), &textW, &textH);
@@ -153,11 +153,11 @@ void displayBoard(const Board &board, SDL_Renderer *rend, TTF_Font *font) {
             box.w = CELL_SIZE;
             box.h = CELL_SIZE;
             if (cell.getFlag()) {
-                f = {255, 255, 255, 0};
+                f = {220, 220, 220, 0};
             } else if (cell.isOpened()) {
-                f = {255, 0, 255, 0};
+                f = {150, 80, 150, 0};
             } else {
-                f = {0, 0, 255, 0};
+                f = {50, 80, 160, 0};
             }
             text = cellText(cell, board.getGameState() == GameState::Lost);
             drawBoxWithBorder(rend, box, f, b);
@@ -286,7 +286,7 @@ int main(int, char *[]) {
             newBox.h = textH + 20;
             newBox.x = BOARD_X + (CELL_SIZE * DIMENSIONS - newBox.w) / 2;
             newBox.y = BOARD_Y + (CELL_SIZE * DIMENSIONS - newBox.h) / 2;
-            drawBoxWithBorder(renderer, newBox, {0, 0, 0, 255}, {255, 0, 0, 255});
+            drawBoxWithBorder(renderer, newBox, {0, 0, 0, 255}, {200, 70, 70, 255});
             renderText(renderer, font, resultTxt, timeColor, newBox.x + (newBox.w - textW) / 2,
                        newBox.y + (newBox.h - textH) / 2);
         }
