@@ -8,16 +8,16 @@
 
 using namespace std;
 
-#define bold "\033[1m"
-#define reset "\033[0m"
-#define colorOne "\033[34m"
-#define colorTwo "\033[32m"
-#define colorThree "\033[31m"
-#define colorFour "\033[104m"
-#define colorFive "\033[101m"
-#define colorSix "\033[46m"
-#define colorSeven "\033[30m"
-#define colorEight "\033[90m"
+const string bold = "\033[1m";
+const string reset = "\033[0m";
+const string colorOne = "\033[34m";
+const string colorTwo = "\033[32m";
+const string colorThree = "\033[31m";
+const string colorFour = "\033[104m";
+const string colorFive = "\033[101m";
+const string colorSix = "\033[46m";
+const string colorSeven = "\033[30m";
+const string colorEight = "\033[90m";
 
 class Game {
   public:
