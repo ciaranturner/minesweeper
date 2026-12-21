@@ -2,7 +2,7 @@
 
 Minesweeper in C++, with two versions: an SDL2 GUI and a terminal version. They share the same game logic (`Board` and `Cell` in `src/`), so the GUI and terminal code only handle input and drawing.
 
-The GUI is a 9×9 board with 10 mines, a flag counter and a timer (adding multiple levels is the next step). The terminal version has easy, medium and hard.
+The GUI is a 12×12 board with 10 mines, a flag counter and a timer (adding multiple levels is the next step). The terminal version has easy, medium and hard.
 
 <p>
   <img src="docs/images/gui.png" alt="GUI version mid-game" width="300">
