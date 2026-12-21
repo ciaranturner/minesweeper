@@ -61,6 +61,8 @@ int main() {
 bool readMove(int &r, int &c) {
     string rowText, colText;
     cin >> rowText >> colText;
+    if (cin.eof())
+        exit(0);
     try {
         r = stoi(rowText);
         c = stoi(colText);
@@ -146,6 +148,8 @@ Game::Game() {
     do {
         cout << "E, M, or H: ";
         cin >> inputchar;
+        if (cin.eof())
+            exit(0);
     } while (inputchar != "E" && inputchar != "M" && inputchar != "H" && inputchar != "e" &&
              inputchar != "m" && inputchar != "h");
     int bombs;
