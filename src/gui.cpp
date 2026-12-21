@@ -234,11 +234,17 @@ int main(int, char *[]) {
         renderText(renderer, font, timerTxt, timeColor, 505, 88);
         SDL_RenderPresent(renderer);
     }
+    string resultTxt = "You lost";
+    if (board.getGameState() == GameState::Won)
+        resultTxt = "You won";
+    int textW, textH;
+    TTF_SizeText(font, resultTxt.c_str(), &textW, &textH);
+
     SDL_Rect newBox;
-    newBox.x = 300;
-    newBox.y = 300;
-    newBox.w = 120;
-    newBox.h = 120;
+    newBox.w = textW + 40;
+    newBox.h = textH + 20;
+    newBox.x = BOARD_X + (CELL_SIZE * DIMENSIONS - newBox.w) / 2;
+    newBox.y = BOARD_Y + (CELL_SIZE * DIMENSIONS - newBox.h) / 2;
 
     while (running) {
         while (SDL_PollEvent(&windowEvent)) {
@@ -248,8 +254,9 @@ int main(int, char *[]) {
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         displayBoard(board, renderer, font);
         renderText(renderer, font, timerTxt, timeColor, 505, 88);
-        SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-        SDL_RenderDrawRect(renderer, &newBox);
+        drawBoxWithBorder(renderer, newBox, {0, 0, 0, 255}, {255, 0, 0, 255});
+        renderText(renderer, font, resultTxt, timeColor, newBox.x + (newBox.w - textW) / 2,
+                   newBox.y + (newBox.h - textH) / 2);
         SDL_RenderPresent(renderer);
     }
 
