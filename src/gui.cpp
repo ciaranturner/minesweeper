@@ -15,7 +15,7 @@ int DIMENSIONS = 10;
 int BOMB_COUNT = 10;
 
 const int BOARD_X = 70;
-const int BOARD_Y = 150;
+const int BOARD_Y = 170;
 const int BOARD_SIZE = 530;
 int CELL_SIZE = BOARD_SIZE / DIMENSIONS;
 
@@ -42,7 +42,7 @@ void drawBackground(SDL_Renderer *renderer) {
     SDL_RenderClear(renderer);
     SDL_Rect outerBox;
     outerBox.x = 50;
-    outerBox.y = 50;
+    outerBox.y = 70;
     outerBox.w = 570;
     outerBox.h = 650;
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
@@ -50,7 +50,7 @@ void drawBackground(SDL_Renderer *renderer) {
 
     SDL_Rect innerBox;
     innerBox.x = 70;
-    innerBox.y = 70;
+    innerBox.y = 90;
     innerBox.w = 530;
     innerBox.h = 60;
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
@@ -66,39 +66,39 @@ void drawBackground(SDL_Renderer *renderer) {
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_Rect smileBox;
     smileBox.x = 315;
-    smileBox.y = 80;
+    smileBox.y = 100;
     smileBox.w = 40;
     smileBox.h = 40;
     SDL_RenderDrawRect(renderer, &smileBox);
 
     SDL_Rect eyeBox;
     eyeBox.x = 323;
-    eyeBox.y = 88;
+    eyeBox.y = 108;
     eyeBox.w = 8;
     eyeBox.h = 8;
     SDL_RenderFillRect(renderer, &eyeBox);
 
     SDL_Rect eyeBox2;
     eyeBox2.x = 338;
-    eyeBox2.y = 88;
+    eyeBox2.y = 108;
     eyeBox2.w = 8;
     eyeBox2.h = 8;
     SDL_RenderFillRect(renderer, &eyeBox2);
 
-    SDL_RenderDrawLine(renderer, 323, 105, 335, 115);
-    SDL_RenderDrawLine(renderer, 335, 115, 347, 105);
+    SDL_RenderDrawLine(renderer, 323, 125, 335, 135);
+    SDL_RenderDrawLine(renderer, 335, 135, 347, 125);
 
     SDL_SetRenderDrawColor(renderer, 200, 70, 70, 255);
     SDL_Rect flagBox;
     flagBox.x = 100;
-    flagBox.y = 80;
+    flagBox.y = 100;
     flagBox.w = 120;
     flagBox.h = 40;
     SDL_RenderDrawRect(renderer, &flagBox);
 
     SDL_Rect timerBox;
     timerBox.x = 450;
-    timerBox.y = 80;
+    timerBox.y = 100;
     timerBox.w = 120;
     timerBox.h = 40;
     SDL_RenderDrawRect(renderer, &timerBox);
@@ -127,13 +127,13 @@ void displayBoard(const Board &board, SDL_Renderer *rend, TTF_Font *font) {
     int buffer = 0;
     if (text.size() > 1)
         buffer = 8;
-    renderText(rend, font, text, color, 155 - buffer, 88);
+    renderText(rend, font, text, color, 155 - buffer, 108);
     color = {255, 255, 255, 255};
 
     string labels[3] = {"Easy", "Medium", "Hard"};
     int sizes[3] = {10, 16, 22};
     for (int i = 0; i < 3; i++) {
-        SDL_Rect button = {180 + i * 110, 10, 90, 30};
+        SDL_Rect button = {180 + i * 110, 20, 90, 30};
         SDL_Color border = {255, 255, 255, 255};
         if (DIMENSIONS == sizes[i])
             border = {200, 70, 70, 255};
@@ -216,7 +216,7 @@ int main(int, char *[]) {
                 int x = windowEvent.button.x;
                 int y = windowEvent.button.y;
                 bool newGame = false;
-                if (y >= 10 && y <= 40) {
+                if (y >= 20 && y <= 50) {
                     if (x >= 180 && x <= 270) {
                         DIMENSIONS = 10;
                         BOMB_COUNT = 10;
@@ -231,7 +231,7 @@ int main(int, char *[]) {
                         newGame = true;
                     }
                 }
-                if (x >= 315 && x <= 355 && y >= 80 && y <= 120)
+                if (x >= 315 && x <= 355 && y >= 100 && y <= 140)
                     newGame = true;
 
                 if (newGame) {
@@ -272,7 +272,7 @@ int main(int, char *[]) {
             timerTxt = to_string((SDL_GetTicks() - startTime) / 1000);
 
         displayBoard(board, renderer, font);
-        renderText(renderer, font, timerTxt, timeColor, 505, 88);
+        renderText(renderer, font, timerTxt, timeColor, 505, 108);
 
         if (!playing) {
             string resultTxt = "You lost";
