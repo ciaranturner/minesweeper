@@ -193,13 +193,20 @@ int main(int, char *[]) {
     Uint32 startTime = 0;
     string timerTxt = "0";
     SDL_Color timeColor = {255, 255, 255, 255};
-    while (playing && board.getGameState() == GameState::Playing) {
+    while (running) {
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 
         while (SDL_PollEvent(&windowEvent)) {
             switch (windowEvent.type) {
             case SDL_MOUSEBUTTONDOWN: {
-                if (translateMove(windowEvent.button.x, windowEvent.button.y, r, c)) {
+                int x = windowEvent.button.x;
+                int y = windowEvent.button.y;
+                if (x >= 315 && x <= 355 && y >= 80 && y <= 120) {
+                    board = Board(DIMENSIONS, BOMB_COUNT);
+                    firstClick = true;
+                    playing = true;
+                    timerTxt = "0";
+                } else if (playing && translateMove(x, y, r, c)) {
                     if (windowEvent.button.button == SDL_BUTTON_LEFT) {
                         if (firstClick) {
                             board.handleFirstClick(r, c);
@@ -214,13 +221,12 @@ int main(int, char *[]) {
                 break;
             }
             case SDL_QUIT: {
-                playing = false;
                 running = false;
                 break;
             }
             }
         }
-        if (board.getGameState() != GameState::Playing) {
+        if (playing && board.getGameState() != GameState::Playing) {
             if (board.getGameState() == GameState::Won)
                 cout << "You won" << endl;
             else
@@ -228,38 +234,28 @@ int main(int, char *[]) {
             playing = false;
         }
 
-        Uint32 elapsedTime = 0;
-        if (!firstClick)
-            elapsedTime = SDL_GetTicks() - startTime;
-        timerTxt = to_string(elapsedTime / 1000);
+        if (playing && !firstClick)
+            timerTxt = to_string((SDL_GetTicks() - startTime) / 1000);
 
         displayBoard(board, renderer, font);
         renderText(renderer, font, timerTxt, timeColor, 505, 88);
-        SDL_RenderPresent(renderer);
-    }
-    string resultTxt = "You lost";
-    if (board.getGameState() == GameState::Won)
-        resultTxt = "You won";
-    int textW, textH;
-    TTF_SizeText(font, resultTxt.c_str(), &textW, &textH);
 
-    SDL_Rect newBox;
-    newBox.w = textW + 40;
-    newBox.h = textH + 20;
-    newBox.x = BOARD_X + (CELL_SIZE * DIMENSIONS - newBox.w) / 2;
-    newBox.y = BOARD_Y + (CELL_SIZE * DIMENSIONS - newBox.h) / 2;
+        if (!playing) {
+            string resultTxt = "You lost";
+            if (board.getGameState() == GameState::Won)
+                resultTxt = "You won";
+            int textW, textH;
+            TTF_SizeText(font, resultTxt.c_str(), &textW, &textH);
 
-    while (running) {
-        while (SDL_PollEvent(&windowEvent)) {
-            if (windowEvent.type == SDL_QUIT)
-                running = false;
+            SDL_Rect newBox;
+            newBox.w = textW + 40;
+            newBox.h = textH + 20;
+            newBox.x = BOARD_X + (CELL_SIZE * DIMENSIONS - newBox.w) / 2;
+            newBox.y = BOARD_Y + (CELL_SIZE * DIMENSIONS - newBox.h) / 2;
+            drawBoxWithBorder(renderer, newBox, {0, 0, 0, 255}, {255, 0, 0, 255});
+            renderText(renderer, font, resultTxt, timeColor, newBox.x + (newBox.w - textW) / 2,
+                       newBox.y + (newBox.h - textH) / 2);
         }
-        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-        displayBoard(board, renderer, font);
-        renderText(renderer, font, timerTxt, timeColor, 505, 88);
-        drawBoxWithBorder(renderer, newBox, {0, 0, 0, 255}, {255, 0, 0, 255});
-        renderText(renderer, font, resultTxt, timeColor, newBox.x + (newBox.w - textW) / 2,
-                   newBox.y + (newBox.h - textH) / 2);
         SDL_RenderPresent(renderer);
     }
 
